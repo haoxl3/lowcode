@@ -1,0 +1,57 @@
+{
+  "name": "lowcode",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "spellcheck": "cspell lint --dot --gitignore --color --cache --show-suggestions \"(packages|apps)/**/*.@(html|js|cjs|mjs|ts|tsx|css|scss|md)\"",
+    "lint": "eslint",
+    "lint:staged": "lint-staged",
+    "commitlint": "commitlint --edit $1",
+    "commit": "git-cz",
+    "prepare": "husky"
+  },
+  "keywords": [],
+  "author": "hxl",
+  "license": "ISC",
+  "description": "",
+  "config": {
+    "commitizen": {
+        "path": "node_modules/cz-git"
+    }
+  },
+  "lint-staged": {
+      "*.{md,json}": [
+          "prettier --cache --write --no-error-on-unmatched-pattern"
+      ],
+      "*.{css,less}": [
+          "prettier --cache --write"
+      ],
+      "*.{js,jsx}": [
+          "eslint --fix",
+          "prettier --cache --write"
+      ],
+      "*.{ts,tsx}": [
+          "eslint --fix",
+          "prettier --cache --parser=typescript --write"
+      ]
+  },
+  "devDependencies": {
+    "@types/node": "22.15.0",
+    "typescript": "5.8.3",
+    "eslint": "9.29.0",
+    "typescript-eslint": "8.34.0",
+    "@eslint/js": "9.29.0",
+    "globals": "16.2.0",
+    "eslint-plugin-react-refresh": "0.4.14",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "eslint-plugin-prettier": "5.4.1",
+    "eslint-plugin-simple-import-sort": "12.1.1",
+    "cspell": "8.15.7",
+    "cz-git": "1.10.1",
+    "commitizen": "4.3.1",
+    "@commitlint/cli": "19.8.1",
+    "@commitlint/config-conventional": "19.8.1",
+    "lint-staged": "16.1.1"
+  }
+}
